@@ -31,10 +31,13 @@ export default function ProjectList() {
   };
 
   return (
-    <div className="bg-gray-200 flex justify-center items-center py-20" id="inicio">
-      <div className="px-6 flex flex-col items-center max-w-4xl w-full gap-6">
+    <div className="bg-[var(--bg-secondary)] flex justify-center items-center py-20 min-h-screen" id="inicio">
+      <div className="px-6 flex flex-col items-center max-w-5xl w-full gap-8">
         
-        <h1 className="font-bold text-3xl text-gray-800 tracking-tight self-start px-4" id='proyectos'>Proyectos</h1>
+        <div>
+          <h1 className="heading-lg mb-3 px-4" id='proyectos'>Proyectos</h1>
+          <div className="h-1 w-20 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] rounded-full ml-4"></div>
+        </div>
         
         {/* Contenedor Principal de la Ruleta / Carrusel */}
         <div className="relative w-full flex items-center justify-center">
@@ -42,7 +45,7 @@ export default function ProjectList() {
           {/* Botón Izquierdo */}
           <button 
             onClick={anteriorProyecto}
-            className="absolute left-0 z-10 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg border border-gray-200 transition focus:outline-none -translate-x-1/2 md:-translate-x-0"
+            className="btn-icon absolute left-0 z-10 -translate-x-1/2 md:-translate-x-0"
             aria-label="Proyecto anterior"
           >
             <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
@@ -51,22 +54,22 @@ export default function ProjectList() {
           </button>
 
           {/* Tarjeta del Proyecto Actual */}
-          <div className="bg-white shadow-xl rounded-2xl overflow-hidden max-w-2xl w-full flex flex-col md:flex-row transform transition-all duration-500 ease-in-out border border-gray-100">
+          <div className="bg-[var(--bg-tertiary)] border border-[var(--border-color)] rounded-2xl overflow-hidden max-w-2xl w-full flex flex-col md:flex-row transform transition-all duration-500 ease-in-out shadow-lg hover:shadow-xl hover:border-[var(--accent-primary)]">
             
             {/* Imagen del Proyecto */}
-            <div className="md:w-1/2 h-52 md:h-auto relative overflow-hidden bg-gray-900">
+            <div className="md:w-1/2 h-52 md:h-auto relative overflow-hidden bg-[var(--bg-primary)]">
               <img 
                 src={proyectos[indiceActual].imagen} 
                 alt={proyectos[indiceActual].nombre}
-                className="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500"
+                className="w-full h-full object-cover opacity-95 hover:scale-105 transition duration-500"
               />
             </div>
 
             {/* Información del Proyecto */}
-            <div className="p-8 md:w-1/2 flex flex-col justify-between gap-4">
+            <div className="p-8 md:w-1/2 flex flex-col justify-between gap-6">
               <div>
-                <h2 className="font-bold text-2xl text-gray-800 mb-2">{proyectos[indiceActual].nombre}</h2>
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <h2 className="heading-md mb-3">{proyectos[indiceActual].nombre}</h2>
+                <p className="text-secondary">
                   {proyectos[indiceActual].descripcion}
                 </p>
               </div>
@@ -76,7 +79,7 @@ export default function ProjectList() {
                 href={proyectos[indiceActual].repositorio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-blue-500 text-blue-600 rounded-xl px-4 py-2.5 font-medium no-underline hover:bg-blue-50 transition duration-300 w-full mt-2"
+                className="btn btn-primary w-full justify-center mt-2"
               >
                 <span>Ver Repositorio</span>
                 <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
@@ -90,7 +93,7 @@ export default function ProjectList() {
           {/* Botón Derecho */}
           <button 
             onClick={siguienteProyecto}
-            className="absolute right-0 z-10 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg border border-gray-200 transition focus:outline-none translate-x-1/2 md:translate-x-0"
+            className="btn-icon absolute right-0 z-10 translate-x-1/2 md:translate-x-0"
             aria-label="Siguiente proyecto"
           >
             <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
@@ -101,12 +104,16 @@ export default function ProjectList() {
         </div>
 
         {/* Indicadores de posición (Puntitos inferiores) */}
-        <div className="flex gap-2 mt-2">
+        <div className="flex gap-3 mt-4">
           {proyectos.map((_, index) => (
             <button
               key={index}
               onClick={() => setIndiceActual(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${index === indiceActual ? 'w-6 bg-blue-500' : 'w-2 bg-gray-300'}`}
+              className={`rounded-full transition-all duration-300 ${
+                index === indiceActual 
+                  ? 'w-8 h-2 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)]' 
+                  : 'w-2 h-2 bg-[var(--border-color)] hover:bg-[var(--text-tertiary)]'
+              }`}
               aria-label={`Ir al proyecto ${index + 1}`}
             />
           ))}
