@@ -131,6 +131,7 @@ body {
 .btn-primary:hover {
   background-color: var(--accent-secondary);
   border-color: var(--accent-secondary);
+  color: #ffffff;
 }
 
 .btn-icon {

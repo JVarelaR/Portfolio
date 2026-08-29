@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export default function ProjectList() {
-  // TODO llenar proyectos
+  // 1. Lista de proyectos con la propiedad condicional 'despliegue'
   const proyectos = [
     {
       id: 1,
@@ -39,7 +39,7 @@ export default function ProjectList() {
           <div className="h-1 w-20 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] rounded-full ml-4"></div>
         </div>
         
-        {/* Contenedor Principal de la Ruleta / Carrusel */}
+        {/* Contenedor Principal del carrusel */}
         <div className="relative w-full flex items-center justify-center">
           
           {/* Botón Izquierdo */}
@@ -69,23 +69,42 @@ export default function ProjectList() {
             <div className="p-8 md:w-1/2 flex flex-col justify-between gap-6">
               <div>
                 <h2 className="heading-md mb-3">{proyectos[indiceActual].nombre}</h2>
-                <p className="text-secondary">
+                <p className="text-secondary text-sm leading-relaxed">
                   {proyectos[indiceActual].descripcion}
                 </p>
               </div>
               
-              {/* Enlace al Repositorio */}
-              <a 
-                href={proyectos[indiceActual].repositorio}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary w-full justify-center mt-2"
-              >
-                <span>Ver Repositorio</span>
-                <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                </svg>
-              </a>
+              {/* Contenedor de Botones (Acciones del Proyecto) */}
+              <div className="flex flex-col gap-2 mt-2 w-full">
+                
+                {/* Enlace Condicional al Sitio Web Desplegado */}
+                {proyectos[indiceActual].despliegue && (
+                  <a 
+                    href={proyectos[indiceActual].despliegue}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary w-full justify-center gap-2"
+                  >
+                    <span>Ver Sitio Web</span>
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    </svg>
+                  </a>
+                )}
+
+                {/* Enlace al Repositorio */}
+                <a 
+                  href={proyectos[indiceActual].repositorio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn w-full justify-center gap-2 border border-[var(--border-color)] text-secondary hover:bg-[var(--bg-secondary)]"
+                >
+                  <span>Ver Repositorio</span>
+                  <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
           </div>
@@ -93,7 +112,7 @@ export default function ProjectList() {
           {/* Botón Derecho */}
           <button 
             onClick={siguienteProyecto}
-            className="btn-icon absolute right-0 z-10 translate-x-1/2 md:translate-x-0"
+            className="btn-icon absolute right-0 z-10 translate-x-1/2 md:-translate-x-0"
             aria-label="Siguiente proyecto"
           >
             <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
